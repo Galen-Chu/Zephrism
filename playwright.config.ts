@@ -17,5 +17,10 @@ export default defineConfig({
       url: 'http://localhost:4174',
       reuseExistingServer: !process.env.CI,
     },
+    {
+      command: 'pnpm --filter @zephrism/leveleditor preview --port 4175 --strictPort',
+      url: 'http://localhost:4175',
+      reuseExistingServer: !process.env.CI,
+    },
   ],
 })

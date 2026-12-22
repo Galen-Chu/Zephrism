@@ -27,11 +27,12 @@ jobs:
           ZEPHRISM_PAGES: "1"
       - name: 組合網站
         run: |
-          mkdir -p site/assets site/font site/editor site/game
+          mkdir -p site/assets site/font site/editor site/game site/leveleditor
           node -e "const ex=require('./data/examples.json');require('fs').writeFileSync('story.zn',ex.story.lines.map(l=>l.zn).join('\n')+'\n')"
           node packages/core/bin/zephrism.js text story.zn -o site/assets/story.svg
           cp -r packages/editor/dist/* site/editor/
           cp -r packages/game/dist/* site/game/
+          cp -r packages/leveleditor/dist/* site/leveleditor/
           cp packages/font/release/index.html packages/font/release/Zephrism-Regular.otf packages/font/release/Zephrism-Regular.woff2 packages/font/release/zephrism-pua.csv site/font/
           ls -R site | head -30
       - uses: peaceiris/actions-gh-pages@v4

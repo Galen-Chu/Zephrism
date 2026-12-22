@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-// 組字器 E2E：載入、拼字、ZN 雙向同步、錯誤處理（需先 build editor）。
+// 組字器 E2E：載入、拼字、ZN 雙向同步、錯誤處理、.zn 檔開啟（需先 build editor）。
+import { promises as fs } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
@@ -34,4 +35,13 @@ test('非法 ZN：繁中錯誤顯示且不清空輸入', async ({ page }) => {
   await expect(page.locator('#zn-error')).not.toBeEmpty()
   await expect(page.locator('#zn-error')).toContainText(/找不到|錯誤/)
   await expect(page.locator('#zn-text')).toHaveValue('Q99.n')
+})
+
+test('開啟 .zn 檔：註解忽略、畫面重排', async ({ page }, testInfo) => {
+  const file = await testInfo.outputPath('load.zn')
+  await fs.writeFile(file, '// 註解\n@now 人.n ||\n', 'utf8')
+  await page.setInputFiles('#file-zn', file)
+  await expect(page.locator('#zn-text')).toHaveValue('@now B01.n ||')
+  await expect(page.locator('#preview svg path').first()).toBeVisible()
+  await expect(page.locator('#zn-error')).toBeEmpty()
 })

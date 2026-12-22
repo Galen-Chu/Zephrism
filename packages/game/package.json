@@ -5,6 +5,10 @@
   "license": "MIT",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/state.ts",
+    "./synonyms.json": "./synonyms.json"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

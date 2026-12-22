@@ -334,6 +334,13 @@ function download(name: string, content: string | Blob, type = 'text/plain'): vo
   setTimeout(() => URL.revokeObjectURL(url), 5000)
 }
 
+/** 載入 .zn 檔：內容放進 ZN 框後走與手動輸入相同的解析與錯誤顯示路徑 */
+async function loadZnFile(f: File): Promise<void> {
+  const text = await f.text()
+  $<HTMLTextAreaElement>('#zn-text').value = text
+  syncZnIn()
+}
+
 async function exportPng(): Promise<void> {
   const svg = textSVG(state.lines, { mode: state.mode, scale: 2 })
   const img = new Image()
@@ -525,6 +532,53 @@ function wire(): void {
 
   // ZN
   $('#zn-text').addEventListener('input', syncZnIn)
+
+  // 開啟 .zn（按鈕＋拖放）：載入後走與手動輸入相同的同步路徑（註解與空行由 parseText 忽略）
+  const fileZn = $<HTMLInputElement>('#file-zn')
+  const znArea = $<HTMLTextAreaElement>('#zn-text')
+  $('#btn-open-zn').addEventListener('click', () => fileZn.click())
+  fileZn.addEventListener('change', () => {
+    const f = fileZn.files?.[0]
+    if (f) void loadZnFile(f)
+    fileZn.value = ''
+  })
+  for (const t of ['dragenter', 'dragover'] as const) {
+    znArea.addEventListener(t, (e) => {
+      e.preventDefault()
+      znArea.classList.add('drop')
+    })
+  }
+  for (const t of ['dragleave', 'drop'] as const) {
+    znArea.addEventListener(t, (e) => {
+      e.preventDefault()
+      znArea.classList.remove('drop')
+    })
+  }
+  znArea.addEventListener('drop', (e) => {
+    const f = e.dataTransfer?.files?.[0]
+    if (f) void loadZnFile(f)
+  })
+
+  // 複製 SVG 原始碼
+  $('#btn-copy-svg').addEventListener('click', async () => {
+    const svg = textSVG(state.lines, { mode: state.mode })
+    const btn = $('#btn-copy-svg')
+    try {
+      await navigator.clipboard.writeText(svg)
+      btn.textContent = '已複製！'
+    } catch {
+      download('zephrism.svg', svg, 'image/svg+xml')
+      btn.textContent = '已改為下載'
+    }
+    setTimeout(() => {
+      btn.textContent = '複製 SVG'
+    }, 2000)
+  })
+
+  // 列印（@media print 只留預覽區；建議先切單色）
+  $('#btn-print').addEventListener('click', () => {
+    window.print()
+  })
 
   // 匯出與分享
   $('#btn-export-svg').addEventListener('click', () => {

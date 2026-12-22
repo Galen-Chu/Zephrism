@@ -156,3 +156,19 @@ describe('網址分享', () => {
     expect(decodeUrlHash('#other=1')).toBeNull()
   })
 })
+
+describe('.zn 檔載入', () => {
+  it('註解與空行忽略、多行還原；正規化後可再存回', () => {
+    const file = '// 第一行是註解\n@now 人.n ||\n\n#far 火.v{:m} ||\n'
+    const r = fromZn(initialState(), file)
+    expect(r.error).toBeNull()
+    expect(r.state.lines).toHaveLength(2)
+    expect(toZn(r.state)).toBe('@now B01.n ||\n#far E03.v{:m} ||')
+  })
+  it('壞檔內容回報繁中錯誤且狀態不變', () => {
+    const s = initialState()
+    const r = fromZn(s, 'Q99.n ||')
+    expect(r.error).toMatch(/找不到/)
+    expect(r.state).toBe(s)
+  })
+})

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zephrism 關卡編輯器</title>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Zephrism <span class="sub">關卡編輯器</span></h1>
+    <div class="topbar-actions">
+      <button id="btn-import" class="btn" type="button" title="載入既有 levels/*.json 續編">匯入 JSON</button>
+      <input type="file" id="file-json" accept=".json,application/json" hidden />
+      <button id="btn-export" class="btn btn-primary" type="button" title="下載 levels/&lt;id&gt;.json，放進 packages/game/levels/ 即成新關卡">匯出關卡 JSON</button>
+      <button id="btn-copy" class="btn" type="button">複製 JSON</button>
+    </div>
+  </header>
+  <main id="app">
+    <section class="meta">
+      <label>關卡 id <input id="f-id" placeholder="my-level（檔名與遊戲內辨識用）" /></label>
+      <label>標題 <input id="f-title" placeholder="第四關：…" /></label>
+      <label>一句話簡介 <input id="f-summary" placeholder="顯示在關卡卡片上" /></label>
+      <label>階段 <input id="f-stage" placeholder="字根／組字＋文法／文法＋打亂語序…" /></label>
+      <label class="check"><input type="checkbox" id="f-mono" checked /> 預設單色（正式出題建議）</label>
+    </section>
+
+    <section class="block">
+      <h2>開局對照句（至少 2 組，SPEC §14）</h2>
+      <div id="pairs"></div>
+      <button id="btn-add-pair" class="btn" type="button">＋ 對照句</button>
+    </section>
+
+    <section class="block">
+      <h2>題目</h2>
+      <div id="questions"></div>
+      <button id="btn-add-q" class="btn" type="button">＋ 題目</button>
+    </section>
+
+    <section class="validate" id="validate" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

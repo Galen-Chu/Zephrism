@@ -463,3 +463,32 @@ textarea {
     max-height: 52vh;
   }
 }
+
+/* 拖放 .zn 檔進 ZN 框時的提示 */
+.zn-bar textarea.drop {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(232, 181, 74, 0.35);
+}
+
+/* 列印：只留預覽區（建議先切單色再列印） */
+@media print {
+  .topbar,
+  .editor-pane,
+  .zn-bar,
+  .hints {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+  }
+  .preview-pane {
+    width: 100%;
+  }
+  .preview {
+    background: #fff;
+  }
+  .preview svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
