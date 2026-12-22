@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zephrism 組字器</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>Zephrism <span class="sub">組字器</span></h1>
+      <div class="topbar-actions">
+        <label class="mode-toggle">
+          <input type="checkbox" id="mode-toggle" />
+          <span>單色</span>
+        </label>
+        <button id="btn-export-svg" class="btn" type="button">匯出 SVG</button>
+        <button id="btn-export-png" class="btn" type="button">匯出 PNG</button>
+        <button id="btn-export-zn" class="btn" type="button">匯出 ZN</button>
+        <button id="btn-export-json" class="btn" type="button">匯出 JSON</button>
+        <button id="btn-share" class="btn btn-primary" type="button">複分享網址</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="preview-pane" aria-label="預覽">
+        <div id="preview" class="preview"></div>
+        <div id="hints" class="hints" aria-live="polite"></div>
+      </section>
+
+      <section class="editor-pane" aria-label="編輯">
+        <nav class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="root" role="tab" aria-selected="true" type="button">字根</button>
+          <button class="tab" data-tab="word" role="tab" aria-selected="false" type="button">單字設定</button>
+          <button class="tab" data-tab="line" role="tab" aria-selected="false" type="button">行編輯</button>
+        </nav>
+
+        <div class="tab-panel" data-panel="root">
+          <div class="search-row">
+            <input id="root-search" type="search" placeholder="搜尋字根：中文、意義或代碼（Enter 選第一個）" aria-label="搜尋字根" />
+          </div>
+          <div class="group-tabs" id="group-tabs" role="tablist"></div>
+          <div id="root-grid" class="root-grid" role="listbox" aria-label="字根清單"></div>
+          <div class="compound-row">
+            <span class="label">複合：</span>
+            <select id="compound-select" aria-label="選擇複合詞"></select>
+            <button id="btn-swap" class="btn" type="button" title="左右對調（左主右輔）">⇄ 對調</button>
+          </div>
+        </div>
+
+        <div class="tab-panel is-hidden" data-panel="word">
+          <div id="word-panel"></div>
+          <div class="word-actions">
+            <button id="btn-add-word" class="btn btn-primary" type="button">加入此行（往上寫）</button>
+            <button id="btn-replace-word" class="btn" type="button">取代選取字</button>
+            <button id="btn-clear-word" class="btn" type="button">清空設定</button>
+          </div>
+        </div>
+
+        <div class="tab-panel is-hidden" data-panel="line">
+          <div id="line-panel"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="zn-bar">
+      <label for="zn-text">ZN（與畫面雙向同步；直接編輯即重排）</label>
+      <textarea id="zn-text" rows="4" spellcheck="false" aria-label="ZN 文字"></textarea>
+      <div id="zn-error" class="zn-error" role="alert"></div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
