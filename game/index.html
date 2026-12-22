@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zephrism 解碼遊戲</title>
+  <script type="module" crossorigin src="/Zephrism/game/assets/index-B_PVYtTx.js"></script>
+  <link rel="stylesheet" crossorigin href="/Zephrism/game/assets/index-Bxyw8giq.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Zephrism 解碼遊戲</strong>
+    <nav>
+      <button id="btn-home" type="button">關卡</button>
+      <button id="btn-mono" type="button" aria-pressed="true">單色</button>
+      <button id="btn-notes" type="button" aria-pressed="false">筆記本</button>
+      <button id="btn-host" type="button" aria-pressed="false">主持人模式</button>
+    </nav>
+  </header>
+  <main id="app"><p class="loading">載入中…</p></main>
+  <aside id="notes-drawer" hidden aria-label="筆記本">
+    <h2>筆記本</h2>
+    <p class="hint">為每個字根或記號寫下你的猜測（存在這台裝置上）。</p>
+    <div id="notes-list"></div>
+  </aside>
+  <div id="host-overlay" hidden role="dialog" aria-label="主持人模式">
+    <div class="host-top">
+      <button id="host-prev" type="button">上一題</button>
+      <span id="host-count"></span>
+      <button id="host-next" type="button">下一題</button>
+      <span id="host-timer" class="timer">03:00</span>
+      <button id="host-timer-minus" type="button">−30s</button>
+      <button id="host-timer-toggle" type="button">開始</button>
+      <button id="host-timer-plus" type="button">＋30s</button>
+      <button id="host-hint" type="button">揭示提示</button>
+      <button id="host-answer" type="button">顯示答案</button>
+      <button id="host-close" type="button">離開</button>
+    </div>
+    <div id="host-stage"></div>
+    <div id="host-hints"></div>
+  </div>
+</body>
+</html>

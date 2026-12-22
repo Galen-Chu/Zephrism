@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zephrism — 推理解碼用的自創象形文字</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0F1420; --panel:#171E2E; --line:#2A3550; --text:#ECE8DF; --dim:#8E98AC; --gold:#E8B54A; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    h1 em { color: var(--gold); font-style: normal; }
+    p.lead { color: var(--dim); margin-top: 0; }
+    figure { margin: 24px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; overflow-x: auto; }
+    figcaption { color: var(--dim); font-size: 13px; margin-top: 8px; }
+    .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    a.card { display: grid; gap: 8px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+    a.card:hover { border-color: var(--gold); }
+    a.card strong { font-size: 17px; color: var(--gold); }
+    a.card span { color: var(--dim); font-size: 13px; }
+    .dl { margin-top: 10px; font-size: 13px; }
+    .dl a { color: var(--dim); }
+  </style>
+</head>
+<body>
+<main>
+  <h1><em>Zephrism</em> — 為推理解碼遊戲設計的自創象形文字</h1>
+  <p class="lead">字根居中，上方詞性、下方文法、左方時態、右方質地；由下往上成行，行首先標時空。本站由 <a href="https://github.com/Galen-Chu/Zephrism" style="color:var(--gold)">Galen-Chu/Zephrism</a> 自動部署。</p>
+  <figure>
+    <img src="assets/story.svg" alt="Zephrism 範例故事《守護森林的人》：五行文字，由左至右閱讀" style="max-width:100%;height:auto" width="1216" height="512" />
+    <figcaption>範例故事《守護森林的人》（09）——由字形引擎 CLI 產生，與規格黃金測試同源。</figcaption>
+  </figure>
+  <div class="cards">
+    <a class="card" href="editor/">
+      <strong>組字器</strong>
+      <span>字根拼字、ZN 雙向同步、匯出 SVG/PNG/ZN/JSON、網址分享</span>
+    </a>
+    <a class="card" href="game/">
+      <strong>解碼遊戲</strong>
+      <span>三關：字根 → 組字文法 → 09 故事；筆記本、語序重排、主持人模式</span>
+    </a>
+    <a class="card" href="font/">
+      <strong>字型測試頁</strong>
+      <span>705 字形（PUA U+E000–E2C0）、mark-to-base 組合實測</span>
+      <span class="dl">下載：<a href="font/Zephrism-Regular.otf">OTF</a>・<a href="font/Zephrism-Regular.woff2">WOFF2</a>・<a href="font/zephrism-pua.csv">PUA 對照表 CSV</a></span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
