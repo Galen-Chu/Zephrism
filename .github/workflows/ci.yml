@@ -39,6 +39,7 @@ jobs:
       - run: pnpm --filter @zephrism/core run build
       - run: pnpm --filter @zephrism/editor run build
       - run: pnpm --filter @zephrism/game run build
+      - run: pnpm --filter @zephrism/leveleditor run build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run e2e
 
