@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-test:
-    name: Node 建置與測試
+    name: Node 建置、lint 與測試
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,8 +19,28 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
       - run: pnpm -r run build
       - run: pnpm -r run test
+
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @zephrism/core run build
+      - run: pnpm --filter @zephrism/editor run build
+      - run: pnpm --filter @zephrism/game run build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run e2e
 
   font:
     name: 字型重建與驗證
@@ -39,7 +59,7 @@ jobs:
       - run: pnpm --filter @zephrism/font run build
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
       - run: pip install fonttools brotli uharfbuzz
       - run: python3 packages/font/scripts/build_font.py
       - run: python3 packages/font/scripts/verify_font.py
