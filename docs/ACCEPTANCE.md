@@ -42,10 +42,19 @@
 
 ## 品質與部署
 
-- 124 項測試：單元 116（core 68／editor 15／font 16／game 17）＋ Playwright E2E 8。
+- 138 項測試：單元 126（core 68／editor 17／font 16／game 17／leveleditor 8）＋ Playwright E2E 12。
 - CI 三工作（Node+lint／E2E／字型重建驗證）全綠；biome lint 全綠。
 - 線上 demo（截圖 `pages-landing.png`／`pages-game.png`）：落地頁＋組字器＋遊戲＋字型測試頁，push main 自動部署。
 - Release：[v1.0.0](https://github.com/Galen-Chu/Zephrism/releases/tag/v1.0.0)（OTF／WOFF2／CSV／story.svg／roots-sheet.svg）。
+
+## 後續擴充（2026-12-22 第二輪：兩個編輯器方案）
+
+| 項目 | 證據 |
+| --- | --- |
+| 組字器：開啟 .zn（按鈕＋拖放） | 單元 2 測試（註解忽略、壞檔錯誤）＋E2E（`setInputFiles` 載入後畫面重排、正規化含終止線）；與 CLI `text` 檔案互通 |
+| 組字器：複製 SVG／列印 | 剪貼簿失敗退回下載；`@media print` 只留預覽區（建議先切單色） |
+| 關卡編輯器 `packages/leveleditor` | 單元 8 測試（草稿↔JSON 往返含 l3-story09 全關、驗證、判定預檢）＋E2E 3 條（驗證轉綠流程、判定預檢 ✔/✘、壞 ZN 即時錯誤）；線上 <https://galen-chu.github.io/Zephrism/leveleditor/>（截圖 `leveleditor.png`，線上實測驗證通過、零頁面錯誤） |
+| accept 欄位改「一行一條」 | 往返測試抓到全形逗號截斷語句（DECISIONS 有記）；單元測試覆蓋 |
 
 ## 待設計者處理
 

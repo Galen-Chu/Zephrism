@@ -1,20 +1,23 @@
 # Zephrism
 
-Zephrism 是一套為推理解碼遊戲設計的自創象形文字：**字根居中，上方詞性、下方文法、左方時態、右方質地（Laban Effort）；由下往上成行，行首先標時空**。這個 repo 是它的完整工具鏈（v1.0）：字形引擎 → 組字器 → 字型 → 解碼遊戲。
+Zephrism 是一套為推理解碼遊戲設計的自創象形文字：**字根居中，上方詞性、下方文法、左方時態、右方質地（Laban Effort）；由下往上成行，行首先標時空**。這個 repo 是它的完整工具鏈（v1.0）：字形引擎 → 組字器 → 字型 → 解碼遊戲（＋關卡編輯器）。
+
+線上 demo：<https://galen-chu.github.io/Zephrism/>
 
 ```
 pnpm install
-pnpm -r run build && pnpm -r run test     # 114 個測試（幾何以參考實作為 golden）
+pnpm -r run build && pnpm -r run test     # 126 個單元測試（幾何以參考實作為 golden）；pnpm run e2e 另有 12 條 E2E
 ```
 
 ## 套件
 
-| 套件                                 | 內容                                                                                                 | 快速開始                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [`packages/core`](packages/core)     | 字形引擎：ZN 解析、幾何（參考實作的忠實移植）、SVG 輸出、CLI                                         | `node packages/core/bin/zephrism.js text 檔.zn`   |
-| [`packages/editor`](packages/editor) | 網頁組字器：字根／單字／行編輯、ZN 雙向同步、匯出 SVG/PNG/ZN/JSON、網址分享                          | `pnpm --filter @zephrism/editor dev`              |
-| [`packages/font`](packages/font)     | OpenType 字型：705 字形（PUA U+E000–E2C0）、GPOS mark-to-base、ccmp 預組；OTF＋WOFF2＋對照表＋測試頁 | 安裝 `packages/font/release/Zephrism-Regular.otf` |
-| [`packages/game`](packages/game)     | 解碼遊戲：三關（字根→組字文法→09 故事）、筆記本、語序重排、主持人模式                                | `pnpm --filter @zephrism/game dev`                |
+| 套件                                           | 內容                                                                                                            | 快速開始                                          |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [`packages/core`](packages/core)               | 字形引擎：ZN 解析、幾何（參考實作的忠實移植）、SVG／PNG 輸出、CLI                                               | `node packages/core/bin/zephrism.js text 檔.zn`   |
+| [`packages/editor`](packages/editor)           | 網頁組字器：字根／單字／行編輯、ZN 雙向同步、.zn 檔載入（拖放）、匯出 SVG/PNG/ZN/JSON、複製 SVG、列印、網址分享 | `pnpm --filter @zephrism/editor dev`              |
+| [`packages/font`](packages/font)               | OpenType 字型：705 字形（PUA U+E000–E2C0）、GPOS mark-to-base、ccmp 預組；OTF＋WOFF2＋對照表＋測試頁            | 安裝 `packages/font/release/Zephrism-Regular.otf` |
+| [`packages/game`](packages/game)               | 解碼遊戲：三關（字根→組字文法→09 故事）、筆記本、語序重排、主持人模式                                           | `pnpm --filter @zephrism/game dev`                |
+| [`packages/leveleditor`](packages/leveleditor) | 關卡編輯器：表單建題庫、ZN 即時預覽、判定預檢、匯出 `levels/*.json`（遊戲自動載入）                             | `pnpm --filter @zephrism/leveleditor dev`         |
 
 ## 文件與資料
 
