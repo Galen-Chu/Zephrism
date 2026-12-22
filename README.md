@@ -1,45 +1,36 @@
-# Zephrism v1.0 Dev Kit
+# Zephrism
 
-Zephrism 是一套為推理解碼遊戲設計的自創象形文字：字根居中，上方詞性、下方文法、左方時態、右方質地（Laban Effort），由下往上成行，行首先標時空。
-
-這份 dev kit 讓開發 Agent（或工程師）接手，依序做出四樣東西：
-
-1. **字形引擎＋SVG 輸出**
-2. **線上組字器**
-3. **字型檔**
-4. **解碼遊戲**
-
-## 內容
-
-| 路徑 | 說明 |
-| --- | --- |
-| `CLAUDE.md` | 給開發 Agent 的工作指引（從這裡開始） |
-| `docs/SPEC.md` | 完整規格：字形、字根、詞性、文法、時態、質地、時空與樂譜記號、指示類、行文、ZN 編碼、未定事項 |
-| `docs/ROADMAP.md` | 四個階段的任務與驗收標準 |
-| `docs/DATA.md` | 資料檔欄位說明 |
-| `data/roots.json` | 180 個字根（骨架路徑、意義、分類） |
-| `data/marks.json` | 詞性、文法、時態、Effort、時間記號、空間記號、樂譜記號 |
-| `data/relations.json` | 48 個指示類 |
-| `data/compounds.json` | 10 個複合詞 |
-| `data/examples.json` | 例句、試題與範例故事（ZN 編碼） |
-| `reference/geometry.mjs` | 所有形狀的繪製函式（設計稿的同一份程式） |
-| `reference/render.mjs` | 參考渲染器：ZN → SVG（單字、一行、多行） |
-| `reference/test.mjs` | 冒煙測試，輸出範例 SVG |
-| `reference/examples/` | 字根總表、例句、故事的 SVG 範例 |
-| `reference/boards/` | 9 張設計稿截圖（v1.0） |
-
-## 快速試跑
-
-```bash
-node reference/test.mjs
-```
-
-只需要 Node 18 以上，沒有外部套件。輸出在 `reference/examples/`。
-
-## 一個例子
+Zephrism 是一套為推理解碼遊戲設計的自創象形文字：**字根居中，上方詞性、下方文法、左方時態、右方質地（Laban Effort）；由下往上成行，行首先標時空**。這個 repo 是它的完整工具鏈（v1.0）：字形引擎 → 組字器 → 字型 → 解碼遊戲。
 
 ```
-@before 人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||
+pnpm install
+pnpm -r run build && pnpm -r run test     # 114 個測試（幾何以參考實作為 golden）
 ```
 
-＝「以前我們沒有騙你。」：行首時間記號「以前」；我們（名詞、主格、第一人稱、複數）；你（名詞、受格、第二人稱）；騙（動詞、否定、時態柱只畫中長度）；終止線。
+## 套件
+
+| 套件 | 內容 | 快速開始 |
+| --- | --- | --- |
+| [`packages/core`](packages/core) | 字形引擎：ZN 解析、幾何（參考實作的忠實移植）、SVG 輸出、CLI | `node packages/core/bin/zephrism.js text 檔.zn` |
+| [`packages/editor`](packages/editor) | 網頁組字器：字根／單字／行編輯、ZN 雙向同步、匯出 SVG/PNG/ZN/JSON、網址分享 | `pnpm --filter @zephrism/editor dev` |
+| [`packages/font`](packages/font) | OpenType 字型：705 字形（PUA U+E000–E2C0）、GPOS mark-to-base、ccmp 預組；OTF＋WOFF2＋對照表＋測試頁 | 安裝 `packages/font/release/Zephrism-Regular.otf` |
+| [`packages/game`](packages/game) | 解碼遊戲：三關（字根→組字文法→09 故事）、筆記本、語序重排、主持人模式 | `pnpm --filter @zephrism/game dev` |
+
+## 文件與資料
+
+- `docs/SPEC.md` — 完整規格（字形、記號、行文、ZN 編碼、未定事項 §13、出題原則 §14）
+- `docs/ROADMAP.md` — 四階段任務與驗收標準（全部完成）
+- `docs/DATA.md` — 資料檔欄位說明；`docs/DECISIONS.md` — 開發中的決策與待確認事項
+- `data/*.json` — 唯一資料來源（180 字根、記號、48 指示類、10 複合詞、例句與故事）
+- `reference/` — 設計稿的參考實作（`geometry.mjs`/`render.mjs`）與 9 張設計稿截圖
+
+## 忠實度保證
+
+- 幾何以 `reference/` 為 golden：所有輸出與參考實作逐點比對（容差 ≤0.1）。
+- 字型與 SVG 共用同一組版面常數（`WORD_LAYOUT`）：記號貼合位置一致，並以 HarfBuzz 塑形驗證。
+- 形狀、寬度、網格與相對位置一律照 `data/`；自行決定的事項都記在 `docs/DECISIONS.md`。
+
+## 已知限制
+
+- OpenType 沒有由下往上的直排：字型只負責「單字」組合，行排版請用編輯器或 CLI 的 SVG 輸出（詳 `packages/font/README.md`）。
+- SPEC §13 未定事項交由設計者決定，工具鏈不自行填答。
