@@ -1,0 +1,37 @@
+{
+ "version": "1.0",
+ "notation": "Zephrism Notation (ZN), see docs/SPEC.md §10. Each line string is read bottom → top; a text is several lines read left → right.",
+ "glyphs": [
+  { "zn": "火.v[q]{fut:l}<111-->", "zh": "將會一直狠狠地攻擊嗎？", "note": "Overview example: verb line + 火 + future continuous + Punch + question" }
+ ],
+ "sentences": [
+  { "id": "ex1", "zn": "@before 人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||", "zh": "以前我們沒有騙你。", "note": "With a time mark the tense column shows length only." },
+  { "id": "ex2", "zn": "@later #front =同盟.n[subj] =敵人.n[obj] 火.v[q]{:l}<111--> ||", "zh": "以後同盟會在前方一直狠狠地攻擊敵人嗎？", "note": "Right lane 'front' gives the place; long column = continuous; Punch = 狠狠地." },
+  { "id": "ex3", "zn": "人.n[subj,p1,pl] =真相.n[obj] =說.v!repeat ||", "zh": "我們總是說真話。", "note": "No time/space marks = simple present, here. Repeat sign = 總是." },
+  { "id": "quiz1", "zn": "@just_now 人.n[obj,p2] 人.n[subj,p1] =騙.v{:s} ||", "zh": "剛才我騙了你。", "quiz": "誰騙了誰？", "note": "Trap: the first word is the object (▽); the subject (▲) is the second." }
+ ],
+ "relations": [
+  { "zn": "鳥.n ~R20 林.n ||", "zh": "鳥屬於森林。" },
+  { "zn": "心.n ~R27 海.n ||", "zh": "心像海一樣。" },
+  { "zn": "雷.n ~R04 火.n ||", "zh": "雷導致火。" },
+  { "zn": "魚.n ~R33 湖.n ||", "zh": "魚在湖裡。" }
+ ],
+ "story": {
+  "title": "守護森林的人",
+  "lines": [
+   { "zn": "@long_ago #far 人.n[subj] 林.n[obj] =守護.v{:l}!repeat ||", "zh": "很久以前，在遙遠的地方，有個人總是守護著森林。" },
+   { "zn": "=敵人.n[subj,pl] 林.n[obj] 火.v{:s}<111--> ||", "zh": "敵人們狠狠地放火燒了森林。" },
+   { "zn": "人.n[subj] =傳話.v{:s}<-1---> | =同盟.n[subj,pl] 有.v{:l}!crescendo ||", "zh": "那個人急忙傳話，同盟越來越多。" },
+   { "zn": "=同盟.n[subj,pl] =敵人.n[obj,pl] =勝利.v{:m}<----1> ||", "zh": "同盟們群起戰勝了敵人們。" },
+   { "zn": "@now #here 林.n[subj] 有.v{:l}!fermata ||", "zh": "現在，森林依然就在這裡。" }
+  ],
+  "reading_notes": [
+   "The time/space marks of line 1 stay in force until line 5 switches to now/here.",
+   "With a time mark active, tense columns show length only: long = continuous (守護, 有), short = instant (燒, 傳話).",
+   "Repeat (line 1) = 總是; crescendo (line 3) = 越來越; fermata (line 5) = emphasis.",
+   "Effort: Punch = 狠狠地; Quick only = 急忙; Conscious collective = 群起.",
+   "The single bar in line 3 separates two clauses; thin + thick bar = end of sentence."
+  ]
+ },
+ "quiz_design": "Open with 2–3 fully glossed sentences; raise difficulty in stages root → compound → POS → grammar → shuffled word order; include deliberate decoys; keep one game to 30–50 glyphs."
+}

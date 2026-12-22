@@ -1,0 +1,643 @@
+{
+ "version": "1.0",
+ "pos": {
+  "grid": "48×16",
+  "note": "Brush lines (round start, pointed end, width 3.1→0.5). Shape follows the four Zhuyin tones.",
+  "items": [
+   {
+    "id": "noun",
+    "zh": "名詞",
+    "tone": "一聲 ˉ 平",
+    "path": "M8.0 9.6 L12.0 9.4 L16.0 9.2 L20.0 9.1 L24.0 8.9 L28.0 8.7 L32.0 8.6 L36.0 8.4 L40.0 8.3 L40.0 7.8 L36.0 7.6 L32.0 7.4 L28.0 7.3 L24.0 7.1 L20.0 6.9 L16.0 6.8 L12.0 6.6 L8.0 6.5 A1.55 1.55 0 0 0 8.0 9.6 Z"
+   },
+   {
+    "id": "verb",
+    "zh": "動詞",
+    "tone": "二聲 ˊ 揚",
+    "path": "M8.4 13.5 L12.3 12.3 L16.3 11.2 L20.3 10.0 L24.2 8.9 L28.2 7.7 L32.1 6.6 L36.1 5.4 L40.1 4.2 L39.9 3.8 L35.9 4.6 L31.9 5.4 L27.8 6.3 L23.8 7.1 L19.7 8.0 L15.7 8.8 L11.7 9.7 L7.6 10.5 A1.55 1.55 0 0 0 8.4 13.5 Z"
+   },
+   {
+    "id": "adj",
+    "zh": "形容詞",
+    "tone": "三聲 ˇ 折",
+    "path": "M7.3 5.4 L9.3 6.3 L11.4 7.2 L13.4 8.2 L15.5 9.1 L17.5 10.0 L19.5 11.0 L21.6 11.9 L24.0 12.9 L26.4 11.7 L28.3 10.7 L30.3 9.6 L32.3 8.5 L34.2 7.4 L36.2 6.4 L38.1 5.3 L40.1 4.2 L39.9 3.8 L37.9 4.7 L35.8 5.6 L33.8 6.6 L31.7 7.5 L29.7 8.4 L27.7 9.3 L25.6 10.3 L24.0 11.1 L22.4 10.1 L20.5 9.0 L18.5 8.0 L16.5 6.9 L14.6 5.8 L12.6 4.8 L10.7 3.7 L8.7 2.6 A1.55 1.55 0 0 0 7.3 5.4 Z"
+   },
+   {
+    "id": "adv",
+    "zh": "副詞",
+    "tone": "四聲 ˋ 降",
+    "path": "M7.6 5.5 L11.7 6.3 L15.7 7.2 L19.7 8.0 L23.8 8.9 L27.8 9.7 L31.9 10.6 L35.9 11.4 L39.9 12.2 L40.1 11.8 L36.1 10.6 L32.1 9.4 L28.2 8.3 L24.2 7.1 L20.3 6.0 L16.3 4.8 L12.3 3.7 L8.4 2.5 A1.55 1.55 0 0 0 7.6 5.5 Z"
+   },
+   {
+    "id": "comp",
+    "zh": "複合詞性",
+    "tone": "波浪",
+    "path": "M7.0 9.2 L8.2 10.2 L9.5 11.1 L10.8 11.8 L12.3 12.3 L13.8 12.3 L15.3 11.9 L16.6 11.2 L17.9 10.2 L19.0 9.2 L20.1 8.2 L21.2 7.2 L22.2 6.5 L23.1 6.1 L24.0 5.9 L24.9 6.0 L25.9 6.4 L27.0 7.0 L28.1 7.9 L29.3 8.8 L30.5 9.8 L31.7 10.6 L33.0 11.2 L34.2 11.5 L35.5 11.4 L36.7 10.9 L37.9 10.2 L39.0 9.2 L40.2 8.2 L39.8 7.8 L38.7 8.8 L37.5 9.6 L36.4 10.2 L35.3 10.5 L34.3 10.5 L33.3 10.2 L32.3 9.6 L31.2 8.8 L30.2 7.8 L29.0 6.8 L27.9 5.8 L26.7 4.9 L25.4 4.3 L24.0 4.1 L22.6 4.3 L21.2 4.8 L20.0 5.6 L18.7 6.5 L17.5 7.5 L16.4 8.4 L15.4 9.1 L14.4 9.5 L13.6 9.7 L12.8 9.6 L12.0 9.3 L11.1 8.7 L10.1 7.8 L9.0 6.8 A1.55 1.55 0 0 0 7.0 9.2 Z",
+    "status": "use TBD"
+   }
+  ]
+ },
+ "grammar": {
+  "grid": "24×24",
+  "note": "Facet strokes (stroke 2.4, butt caps, miter joins). d = stroke path, fill = filled path. Written left→right in the order case → person → number → mood. Unmarked = singular, affirmative, statement.",
+  "order": [
+   "case",
+   "person",
+   "number",
+   "mood"
+  ],
+  "items": [
+   {
+    "id": "subj",
+    "family": "case",
+    "zh": "主格",
+    "shape": "▲ 三角朝上",
+    "d": "M12 5 L19 18 H5 Z",
+    "fill": ""
+   },
+   {
+    "id": "obj",
+    "family": "case",
+    "zh": "受格",
+    "shape": "▽ 三角朝下",
+    "d": "M5 6 H19 L12 19 Z",
+    "fill": ""
+   },
+   {
+    "id": "poss",
+    "family": "case",
+    "zh": "所有格",
+    "shape": "◁ 三角朝左",
+    "d": "M18 5 V19 L6 12 Z",
+    "fill": ""
+   },
+   {
+    "id": "p1",
+    "family": "person",
+    "zh": "第一人稱",
+    "shape": "一顆實心菱點",
+    "d": "",
+    "fill": "M12 7.5 L16.5 12 L12 16.5 L7.5 12 Z"
+   },
+   {
+    "id": "p2",
+    "family": "person",
+    "zh": "第二人稱",
+    "shape": "兩顆實心菱點",
+    "d": "",
+    "fill": "M7 8.6 L10.4 12 L7 15.4 L3.6 12 Z M17 8.6 L20.4 12 L17 15.4 L13.6 12 Z"
+   },
+   {
+    "id": "p3",
+    "family": "person",
+    "zh": "第三人稱",
+    "shape": "三顆實心菱點",
+    "d": "",
+    "fill": "M4.5 9.2 L7.3 12 L4.5 14.8 L1.7000000000000002 12 Z M12 9.2 L14.8 12 L12 14.8 L9.2 12 Z M19.5 9.2 L22.3 12 L19.5 14.8 L16.7 12 Z"
+   },
+   {
+    "id": "pl",
+    "family": "number",
+    "zh": "複數（們）",
+    "shape": "空圓",
+    "d": "M5 12 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0",
+    "fill": ""
+   },
+   {
+    "id": "more",
+    "family": "number",
+    "zh": "比較（更）",
+    "shape": "圓中一道橫線",
+    "d": "M5 12 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M5 12 H19",
+    "fill": ""
+   },
+   {
+    "id": "most",
+    "family": "number",
+    "zh": "最高（最）",
+    "shape": "圓中兩道橫線",
+    "d": "M5 12 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M5.5 9.5 H18.5 M5.5 14.5 H18.5",
+    "fill": ""
+   },
+   {
+    "id": "neg",
+    "family": "mood",
+    "zh": "否定",
+    "shape": "方＋斜切",
+    "d": "M6 6 H18 V18 H6 Z M6 18 L18 6",
+    "fill": ""
+   },
+   {
+    "id": "q",
+    "family": "mood",
+    "zh": "疑問",
+    "shape": "方中方",
+    "d": "M6 6 H18 V18 H6 Z M10 10 H14 V14 H10 Z",
+    "fill": ""
+   },
+   {
+    "id": "cmd",
+    "family": "mood",
+    "zh": "命令",
+    "shape": "方＋中間直切",
+    "d": "M6 6 H18 V18 H6 Z M12 6 V18",
+    "fill": ""
+   }
+  ]
+ },
+ "tense": {
+  "grid": "24×80",
+  "position": "left of the verb",
+  "note": "Laban place symbol. Fill = tense, length = aspect. Simple present is not drawn. When a time mark is active on the line, draw length only (time:null) unless the verb leaves that time frame.",
+  "time": [
+   {
+    "id": "past",
+    "zh": "過去",
+    "fill": "實心"
+   },
+   {
+    "id": "now",
+    "zh": "現在（正在）",
+    "fill": "中心一點"
+   },
+   {
+    "id": "fut",
+    "zh": "未來",
+    "fill": "斜線（高）"
+   },
+   {
+    "id": null,
+    "zh": "不上色（由時間記號決定）",
+    "fill": "無"
+   }
+  ],
+  "aspect": [
+   {
+    "id": "s",
+    "zh": "瞬間",
+    "height": 24
+   },
+   {
+    "id": "m",
+    "zh": "一般",
+    "height": 44
+   },
+   {
+    "id": "l",
+    "zh": "持續",
+    "height": 72
+   }
+  ],
+  "samples": {
+   "past:s": {
+    "o": "M5 28 H19 V52 H5 Z",
+    "fl": "M5 28 H19 V52 H5 Z",
+    "h": ""
+   },
+   "past:m": {
+    "o": "M5 18 H19 V62 H5 Z",
+    "fl": "M5 18 H19 V62 H5 Z",
+    "h": ""
+   },
+   "past:l": {
+    "o": "M5 4 H19 V76 H5 Z",
+    "fl": "M5 4 H19 V76 H5 Z",
+    "h": ""
+   },
+   "now:s": {
+    "o": "M5 28 H19 V52 H5 Z",
+    "fl": "M9.5 40 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0",
+    "h": ""
+   },
+   "now:m": {
+    "o": "M5 18 H19 V62 H5 Z",
+    "fl": "M9.5 40 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0",
+    "h": ""
+   },
+   "now:l": {
+    "o": "M5 4 H19 V76 H5 Z",
+    "fl": "M9.5 40 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0",
+    "h": ""
+   },
+   "fut:s": {
+    "o": "M5 28 H19 V52 H5 Z",
+    "fl": "",
+    "h": "M5 34 L11 28 M5 40 L17 28 M5 46 L19 32 M5 52 L19 38 M11 52 L19 44 M17 52 L19 50"
+   },
+   "fut:m": {
+    "o": "M5 18 H19 V62 H5 Z",
+    "fl": "",
+    "h": "M5 24 L11 18 M5 30 L17 18 M5 36 L19 22 M5 42 L19 28 M5 48 L19 34 M5 54 L19 40 M5 60 L19 46 M9 62 L19 52 M15 62 L19 58"
+   },
+   "fut:l": {
+    "o": "M5 4 H19 V76 H5 Z",
+    "fl": "",
+    "h": "M5 10 L11 4 M5 16 L17 4 M5 22 L19 8 M5 28 L19 14 M5 34 L19 20 M5 40 L19 26 M5 46 L19 32 M5 52 L19 38 M5 58 L19 44 M5 64 L19 50 M5 70 L19 56 M5 76 L19 62 M11 76 L19 68 M17 76 L19 74"
+   },
+   "none:s": {
+    "o": "M5 28 H19 V52 H5 Z",
+    "fl": "",
+    "h": ""
+   },
+   "none:m": {
+    "o": "M5 18 H19 V62 H5 Z",
+    "fl": "",
+    "h": ""
+   },
+   "none:l": {
+    "o": "M5 4 H19 V76 H5 Z",
+    "fl": "",
+    "h": ""
+   }
+  }
+ },
+ "effort": {
+  "grid": "64×64 (box 12–52)",
+  "position": "right of the verb",
+  "note": "Base diagonal M32 32 L45 19 is always drawn. Each dimension adds one segment. Value 1 / 0 / null (not marked).",
+  "dimensions": [
+   {
+    "id": "weight",
+    "arg": "w",
+    "zh": "重量 Weight",
+    "axis": "Y axis",
+    "values": {
+     "0": [
+      "Light",
+      "輕",
+      "輕巧",
+      "M32 32 V12"
+     ],
+     "1": [
+      "Strong",
+      "重",
+      "用力",
+      "M32 32 V52"
+     ]
+    }
+   },
+   {
+    "id": "time",
+    "arg": "t",
+    "zh": "時間 Time",
+    "axis": "segment parallel to X at 2/3 of the lower Y arm",
+    "values": {
+     "0": [
+      "Sustained",
+      "緩",
+      "慢慢",
+      "M12 45 H23"
+     ],
+     "1": [
+      "Quick",
+      "急",
+      "突然",
+      "M41 45 H52"
+     ]
+    }
+   },
+   {
+    "id": "space",
+    "arg": "s",
+    "zh": "空間 Space",
+    "axis": "L at the upper-right end of the base diagonal",
+    "values": {
+     "0": [
+      "Indirect",
+      "迂迴",
+      "迂迴",
+      "M45 19 V12"
+     ],
+     "1": [
+      "Direct",
+      "直接",
+      "直接",
+      "M45 19 H52"
+     ]
+    }
+   },
+   {
+    "id": "flow",
+    "arg": "f",
+    "zh": "流動 Flow",
+    "axis": "X axis",
+    "values": {
+     "0": [
+      "Free",
+      "自由",
+      "失控",
+      "M32 32 H12"
+     ],
+     "1": [
+      "Bound",
+      "束縛",
+      "刻意",
+      "M32 32 H52"
+     ]
+    }
+   },
+   {
+    "id": "conscious",
+    "arg": "c",
+    "zh": "意識 Conscious（自創）",
+    "axis": "base diagonal extended",
+    "values": {
+     "0": [
+      "Individual",
+      "個體",
+      "獨自",
+      "M32 32 L20 44"
+     ],
+     "1": [
+      "Collective",
+      "集體",
+      "群起",
+      "M45 19 L52 12"
+     ]
+    }
+   }
+  ],
+  "basic_actions": {
+   "100": [
+    "Wring",
+    "扭絞",
+    "糾結地"
+   ],
+   "101": [
+    "Press",
+    "擠壓",
+    "施壓地"
+   ],
+   "110": [
+    "Slash",
+    "劈砍",
+    "粗暴地"
+   ],
+   "111": [
+    "Punch",
+    "衝擊",
+    "狠狠地"
+   ],
+   "011": [
+    "Dab",
+    "輕點",
+    "點到為止地"
+   ],
+   "010": [
+    "Flick",
+    "輕彈",
+    "隨手地"
+   ],
+   "001": [
+    "Glide",
+    "滑行",
+    "從容地"
+   ],
+   "000": [
+    "Float",
+    "漂浮",
+    "若無其事地"
+   ]
+  },
+  "basic_actions_key": "weight time space",
+  "states": {
+   "ws": "Stable 穩定狀態",
+   "wt": "Rhythm 節奏狀態",
+   "wf": "Dream 夢境狀態",
+   "ts": "Awake 清醒狀態",
+   "tf": "Mobile 流動狀態",
+   "sf": "Remote 遙遠狀態"
+  },
+  "drives": {
+   "wts": "Action Drive 行動驅力",
+   "wtf": "Passion Drive 激情驅力",
+   "wsf": "Spell Drive 魔咒驅力",
+   "tsf": "Vision Drive 視覺驅力"
+  }
+ },
+ "time_marks": {
+  "grid": "64×64",
+  "lane": "left",
+  "note": "Circle + hand from the centre + outer arc showing the swept range. 12 o'clock = now; counter-clockwise = past, clockwise = future. Valid until the next mark in the same lane.",
+  "items": [
+   {
+    "id": "far_past",
+    "zh": "很久過去",
+    "degrees": -150,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L25.5 43.3 M32 8 V13 M32 9 A23 23 0 0 0 20.5 51.9",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "long_ago",
+    "zh": "很久以前",
+    "degrees": -105,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L19.4 35.4 M32 8 V13 M32 9 A23 23 0 0 0 9.8 38",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "before",
+    "zh": "以前",
+    "degrees": -60,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L20.7 25.5 M32 8 V13 M32 9 A23 23 0 0 0 12.1 20.5",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "just_now",
+    "zh": "剛才",
+    "degrees": -30,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L25.5 20.7 M32 8 V13 M32 9 A23 23 0 0 0 20.5 12.1",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "now",
+    "zh": "現在",
+    "degrees": 0,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L32 19 M32 8 V13",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "soon",
+    "zh": "馬上",
+    "degrees": 30,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L38.5 20.7 M32 8 V13 M32 9 A23 23 0 0 1 43.5 12.1",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "later",
+    "zh": "以後",
+    "degrees": 60,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L43.3 25.5 M32 8 V13 M32 9 A23 23 0 0 1 51.9 20.5",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "long_after",
+    "zh": "很久以後",
+    "degrees": 105,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L44.6 35.4 M32 8 V13 M32 9 A23 23 0 0 1 54.2 38",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "far_future",
+    "zh": "很久未來",
+    "degrees": 150,
+    "d": "M15 32 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M32 32 L38.5 43.3 M32 8 V13 M32 9 A23 23 0 0 1 43.5 51.9",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   }
+  ]
+ },
+ "space_marks": {
+  "grid": "64×64",
+  "lane": "right",
+  "note": "From Laban direction symbols. Shape = direction, length = distance, shading = level (hatch = high, dot = middle, solid = low). Shape and shading combine, e.g. right triangle + hatch = upper right.",
+  "items": [
+   {
+    "id": "here",
+    "zh": "中間",
+    "meaning": "事件本身發生的位置（當下位置）",
+    "d": "M22 18 H42 V46 H22 Z",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "front",
+    "zh": "前",
+    "meaning": "前方（朝書寫方向凸出）",
+    "d": "M22 50 V24 L32 12 L42 24 V50 Z",
+    "fill": "M29.4 36 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "back",
+    "zh": "後",
+    "meaning": "後方",
+    "d": "M22 14 H42 V40 L32 52 L22 40 Z",
+    "fill": "M29.4 28 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "left",
+    "zh": "左",
+    "meaning": "左方",
+    "d": "M44 12 V52 L18 32 Z",
+    "fill": "M33.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "right",
+    "zh": "右",
+    "meaning": "右方",
+    "d": "M20 12 V52 L46 32 Z",
+    "fill": "M25.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "high",
+    "zh": "上",
+    "meaning": "高處（斜線＝高）",
+    "d": "M22 18 H42 V46 H22 Z M22 24 L28 18 M22 30 L34 18 M22 36 L40 18 M22 42 L42 22 M24 46 L42 28 M30 46 L42 34 M36 46 L42 40",
+    "fill": ""
+   },
+   {
+    "id": "low",
+    "zh": "下",
+    "meaning": "低處（實心＝低）",
+    "d": "M22 18 H42 V46 H22 Z",
+    "fill": "M22 18 H42 V46 H22 Z"
+   },
+   {
+    "id": "near",
+    "zh": "近",
+    "meaning": "近處（短方塊）",
+    "d": "M25 24 H39 V40 H25 Z",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   },
+   {
+    "id": "far",
+    "zh": "遠",
+    "meaning": "遠處（長方塊）",
+    "d": "M22 10 H42 V54 H22 Z",
+    "fill": "M29.4 32 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"
+   }
+  ]
+ },
+ "music_marks": {
+  "grid": "64×64",
+  "lane": "left (spanning marks) or across the line (bars)",
+  "note": "scope 詞 = spans the words it is aligned with; 句 = sentence level.",
+  "items": [
+   {
+    "id": "repeat",
+    "source": "反覆記號",
+    "scope": "詞",
+    "zh": "總是",
+    "use": "動作反覆發生、成為習慣",
+    "d": "M40 12 V52 M50 12 V52",
+    "fill": "M27.2 26 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 M27.2 38 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0",
+    "lane_d": "M46 6 H34 V58 H46",
+    "lane_fill": "M19 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M19 38 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"
+   },
+   {
+    "id": "fermata",
+    "source": "延長記號",
+    "scope": "句",
+    "zh": "強調",
+    "use": "標在句子重點字的上方",
+    "d": "M12 42 A20 20 0 0 1 52 42",
+    "fill": "M29.2 36 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0"
+   },
+   {
+    "id": "crescendo",
+    "source": "漸強",
+    "scope": "詞",
+    "zh": "越來越",
+    "use": "程度逐漸增加（動態的「更」）",
+    "d": "M52 20 L12 32 L52 44",
+    "fill": "",
+    "lane_d": "M32 58 L18 6 M32 58 L46 6",
+    "lane_fill": ""
+   },
+   {
+    "id": "decrescendo",
+    "source": "漸弱",
+    "scope": "詞",
+    "zh": "越來越少",
+    "use": "程度逐漸減少",
+    "d": "M12 20 L52 32 L12 44",
+    "fill": "",
+    "lane_d": "M18 58 L32 6 L46 58",
+    "lane_fill": ""
+   },
+   {
+    "id": "tie",
+    "source": "連結線",
+    "scope": "詞",
+    "zh": "綁定",
+    "use": "把兩個字綁成一個詞",
+    "d": "M10 28 Q32 48 54 28",
+    "fill": ""
+   },
+   {
+    "id": "rest",
+    "source": "休止符",
+    "scope": "詞",
+    "zh": "停下・不做",
+    "use": "動作中止，與否定不同",
+    "d": "M14 24 H50",
+    "fill": "M22 25 H42 V33 H22 Z"
+   },
+   {
+    "id": "barline",
+    "source": "小節線",
+    "scope": "句",
+    "zh": "分句",
+    "use": "一句話裡的停頓",
+    "d": "M32 10 V54",
+    "fill": ""
+   },
+   {
+    "id": "clef",
+    "source": "語境譜號",
+    "scope": "句",
+    "zh": "設定語境",
+    "use": "放在行首，改變整句的解讀",
+    "d": "M22 8 H14 V56 H22 M28 22 H50 V38 H38 L32 44 V38 H28 Z",
+    "fill": ""
+   }
+  ]
+ }
+}

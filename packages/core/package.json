@@ -1,0 +1,24 @@
+{
+  "name": "@zephrism/core",
+  "version": "1.0.0",
+  "description": "Zephrism v1.0 字形引擎：ZN 解析、排版與 SVG 輸出",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "zephrism": "./bin/zephrism.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^8.3.6"
+  }
+}

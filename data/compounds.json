@@ -1,0 +1,101 @@
+{
+ "version": "1.0",
+ "rule": "Two roots side by side: left = main, right = supporting; swapping the order changes the meaning. Each part is drawn at 0.6 scale (translate(-2 13) and translate(28 13) inside the 64 box) with a heavier brush ink(d, 7.6, 1.8).",
+ "compounds": [
+  {
+   "zh": "說",
+   "kind": "會意",
+   "roots": [
+    "B01",
+    "B10"
+   ],
+   "note": "人正在開口"
+  },
+  {
+   "zh": "騙",
+   "kind": "會意",
+   "roots": [
+    "E02",
+    "B10"
+   ],
+   "note": "話像水流走；誤導題常被猜成「喝」"
+  },
+  {
+   "zh": "同盟",
+   "kind": "會意",
+   "roots": [
+    "B01",
+    "B01"
+   ],
+   "note": "兩人並肩"
+  },
+  {
+   "zh": "敵人",
+   "kind": "會意",
+   "roots": [
+    "E03",
+    "B01"
+   ],
+   "note": "帶著衝突的人"
+  },
+  {
+   "zh": "真相",
+   "kind": "會意",
+   "roots": [
+    "B07",
+    "S01"
+   ],
+   "note": "在光下看見"
+  },
+  {
+   "zh": "守護",
+   "kind": "會意",
+   "roots": [
+    "E01",
+    "B01"
+   ],
+   "note": "像山一樣擋在人前"
+  },
+  {
+   "zh": "傳話",
+   "kind": "會意",
+   "roots": [
+    "S07",
+    "B10"
+   ],
+   "note": "被風帶走的話"
+  },
+  {
+   "zh": "懷疑",
+   "kind": "會意",
+   "roots": [
+    "S02",
+    "B07"
+   ],
+   "note": "夜裡看不清"
+  },
+  {
+   "zh": "未來",
+   "kind": "會意",
+   "roots": [
+    "S01",
+    "P01"
+   ],
+   "note": "時間裡長出的東西"
+  },
+  {
+   "zh": "勝利",
+   "kind": "指事",
+   "roots": [
+    "E01"
+   ],
+   "indicator": {
+    "shape": "diamond",
+    "x": 44,
+    "y": 5,
+    "r": 3.2
+   },
+   "note": "站上最高峰"
+  }
+ ]
+}
