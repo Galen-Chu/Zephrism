@@ -1,0 +1,22 @@
+{
+  "name": "@zephrism/font",
+  "version": "1.0.0",
+  "description": "Zephrism v1.0 字型建置：字形集匯出（Node）＋ OpenType 組裝（fontTools）",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsup && node dist/main.js",
+    "font": "node dist/main.js && python scripts/build_font.py",
+    "verify": "python scripts/verify_font.py",
+    "page": "python -m http.server 8088 --directory release",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zephrism/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^8.3.6"
+  }
+}

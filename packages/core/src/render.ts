@@ -33,28 +33,43 @@ function rootPaths(root: RootRef): { one: string; a: string; b: string; facet: s
 /** 單字格 128 × 112：字根 64 格、上方詞性、下方文法列、左時態柱、右質地 */
 export const GLYPH_W = 128, GLYPH_H = 112;
 
+/**
+ * 單字格內各元素的擺放（SPEC §3.1）。字型產生器（packages/font）重用同一組數字，
+ * 確保字型與 SVG 的相對位置一致；座標皆為格內絕對值（會意雙根為字根盒內相對值）。
+ */
+export const WORD_LAYOUT = {
+  root: { x: 24, y: 20 },
+  rootPair: { dxA: -2, dyA: 13, dxB: 28, dyB: 13, scale: 0.6, w0: 7.6, w1: 1.8 },
+  pos: { x: 29, y: 0, scale: 1.125 },
+  grammar: { cx: 56, y: 88, size: 22, gap: 2, grid: 24 },
+  tense: { x: 2, y: 22, scale: 0.75 },
+  effort: { x: 90, y: 34, scale: 0.5625 },
+} as const;
+
 export function glyphBody(w: Word, pal: Pal): string {
   const fillR = `fill="${pal.root}"`;
   const mk = `fill="none" stroke="${pal.mark}" stroke-linecap="butt" stroke-linejoin="miter"`;
+  const L = WORD_LAYOUT;
   const rp = rootPaths(w.root);
   let s = '';
-  s += g('translate(24 20)', p(rp.one, fillR) + g('translate(-2 13) scale(0.6)', p(rp.a, fillR)) + g('translate(28 13) scale(0.6)', p(rp.b, fillR)) + p(rp.facet, `fill="none" stroke="${pal.root}" stroke-width="1.8"`));
-  if (w.pos) s += g('translate(29 0) scale(1.125)', p(POS[w.pos]!, `fill="${pal.pos}"`));
+  s += g(`translate(${L.root.x} ${L.root.y})`, p(rp.one, fillR) + g(`translate(${L.rootPair.dxA} ${L.rootPair.dyA}) scale(${L.rootPair.scale})`, p(rp.a, fillR)) + g(`translate(${L.rootPair.dxB} ${L.rootPair.dyB}) scale(${L.rootPair.scale})`, p(rp.b, fillR)) + p(rp.facet, `fill="none" stroke="${pal.root}" stroke-width="1.8"`));
+  if (w.pos) s += g(`translate(${L.pos.x} ${L.pos.y}) scale(${L.pos.scale})`, p(POS[w.pos]!, `fill="${pal.pos}"`));
   if (w.grammar && w.grammar.length) {
     const list = normalizeGrammar([...w.grammar]);
-    const size = 22, gap = 2, total = list.length * size + (list.length - 1) * gap;
+    const { size, gap, grid, cx, y } = L.grammar;
+    const total = list.length * size + (list.length - 1) * gap;
     list.forEach((k, i) => {
       const sh = GR[k]!;
-      s += g(`translate(${56 - total / 2 + i * (size + gap)} 88) scale(${size / 24})`, p(sh.fl, `fill="${pal.mark}"`) + p(sh.d, mk + ' stroke-width="2.4"'));
+      s += g(`translate(${cx - total / 2 + i * (size + gap)} ${y}) scale(${size / grid})`, p(sh.fl, `fill="${pal.mark}"`) + p(sh.d, mk + ' stroke-width="2.4"'));
     });
   }
   if (w.tense) {
     const t = tbar(w.tense.time || '', w.tense.aspect || 'm');
-    s += g('translate(2 22) scale(0.75)', p(t.fl, `fill="${pal.mark}"`) + p(t.o, mk + ' stroke-width="2.4"') + p(t.h, mk + ' stroke-width="1.4"'));
+    s += g(`translate(${L.tense.x} ${L.tense.y}) scale(${L.tense.scale})`, p(t.fl, `fill="${pal.mark}"`) + p(t.o, mk + ' stroke-width="2.4"') + p(t.h, mk + ' stroke-width="1.4"'));
   }
   if (w.effort) {
     const e = w.effort;
-    s += g('translate(90 34) scale(0.5625)', p(effort(e.weight, e.time, e.space, e.flow, e.conscious), mk + ' stroke-width="3"'));
+    s += g(`translate(${L.effort.x} ${L.effort.y}) scale(${L.effort.scale})`, p(effort(e.weight, e.time, e.space, e.flow, e.conscious), mk + ' stroke-width="3"'));
   }
   return s;
 }
