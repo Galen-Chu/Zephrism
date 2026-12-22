@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsup';
+import { defineConfig } from 'tsup'
 
 export default defineConfig({
   entry: ['src/main.ts'],
@@ -7,4 +7,4 @@ export default defineConfig({
   outDir: 'dist',
   dts: false,
   clean: true,
-});
+})

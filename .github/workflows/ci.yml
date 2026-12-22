@@ -39,7 +39,7 @@ jobs:
       - run: pnpm --filter @zephrism/font run build
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - run: pip install fonttools brotli uharfbuzz
       - run: python3 packages/font/scripts/build_font.py
       - run: python3 packages/font/scripts/verify_font.py

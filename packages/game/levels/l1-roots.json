@@ -9,19 +9,117 @@
     { "zn": "山.n 水.n ||", "zh": "山與水。" }
   ],
   "questions": [
-    { "id": "q1", "kind": "read", "zn": "火.n", "answer": "火", "accept": ["火焰"], "hints": ["分類：地象。", "林燒起來會出現它。"] },
-    { "id": "q2", "kind": "read", "zn": "鳥.n", "answer": "鳥", "accept": [], "hints": ["分類：天象旁的分類（生物）。", "會飛。"] },
-    { "id": "q3", "kind": "read", "zn": "日.n", "answer": "日", "accept": ["太陽"], "hints": ["分類：天象。", "白天最亮的那個。"] },
-    { "id": "q4", "kind": "read", "zn": "月.n", "answer": "月", "accept": ["月亮"], "hints": ["分類：天象。", "晚上才看得到。"] },
-    { "id": "q5", "kind": "read", "zn": "星.n", "answer": "星", "accept": ["星星"], "hints": ["分類：天象。", "夜空裡很多個。"] },
-    { "id": "q6", "kind": "read", "zn": "人.n", "answer": "人", "accept": [], "hints": ["就是你自己。"] },
-    { "id": "q7", "kind": "read", "zn": "樹.n", "answer": "樹", "accept": ["樹木"], "hints": ["分類：生長。", "很多個它排在一起＝第一組對照句的字。"] },
-    { "id": "q8", "kind": "read", "zn": "海.n", "answer": "海", "accept": [], "hints": ["分類：地象。", "很多水聚在一起。"] },
-    { "id": "q9", "kind": "read", "zn": "心.n", "answer": "心", "accept": [], "hints": ["分類：身體。", "在想事情的器官。"] },
-    { "id": "q10", "kind": "read", "zn": "眼.n", "answer": "眼", "accept": ["眼睛"], "hints": ["分類：身體。", "用來看。"] },
-    { "id": "q11", "kind": "read", "zn": "手.n", "answer": "手", "accept": [], "hints": ["分類：身體。", "用來拿東西。"] },
-    { "id": "q12", "kind": "read", "zn": "夜.n", "answer": "夜", "accept": ["夜晚"], "hints": ["分類：天象。", "星星出現的時候。"] },
-    { "id": "q13", "kind": "read", "zn": "光.n", "answer": "光", "accept": [], "hints": ["分類：天象。", "日發出的東西。"] },
-    { "id": "q14", "kind": "read", "zn": "風.n", "answer": "風", "accept": [], "hints": ["分類：天象。", "看不見但吹得到。"] }
+    {
+      "id": "q1",
+      "kind": "read",
+      "zn": "火.n",
+      "answer": "火",
+      "accept": ["火焰"],
+      "hints": ["分類：地象。", "林燒起來會出現它。"]
+    },
+    {
+      "id": "q2",
+      "kind": "read",
+      "zn": "鳥.n",
+      "answer": "鳥",
+      "accept": [],
+      "hints": ["分類：天象旁的分類（生物）。", "會飛。"]
+    },
+    {
+      "id": "q3",
+      "kind": "read",
+      "zn": "日.n",
+      "answer": "日",
+      "accept": ["太陽"],
+      "hints": ["分類：天象。", "白天最亮的那個。"]
+    },
+    {
+      "id": "q4",
+      "kind": "read",
+      "zn": "月.n",
+      "answer": "月",
+      "accept": ["月亮"],
+      "hints": ["分類：天象。", "晚上才看得到。"]
+    },
+    {
+      "id": "q5",
+      "kind": "read",
+      "zn": "星.n",
+      "answer": "星",
+      "accept": ["星星"],
+      "hints": ["分類：天象。", "夜空裡很多個。"]
+    },
+    {
+      "id": "q6",
+      "kind": "read",
+      "zn": "人.n",
+      "answer": "人",
+      "accept": [],
+      "hints": ["就是你自己。"]
+    },
+    {
+      "id": "q7",
+      "kind": "read",
+      "zn": "樹.n",
+      "answer": "樹",
+      "accept": ["樹木"],
+      "hints": ["分類：生長。", "很多個它排在一起＝第一組對照句的字。"]
+    },
+    {
+      "id": "q8",
+      "kind": "read",
+      "zn": "海.n",
+      "answer": "海",
+      "accept": [],
+      "hints": ["分類：地象。", "很多水聚在一起。"]
+    },
+    {
+      "id": "q9",
+      "kind": "read",
+      "zn": "心.n",
+      "answer": "心",
+      "accept": [],
+      "hints": ["分類：身體。", "在想事情的器官。"]
+    },
+    {
+      "id": "q10",
+      "kind": "read",
+      "zn": "眼.n",
+      "answer": "眼",
+      "accept": ["眼睛"],
+      "hints": ["分類：身體。", "用來看。"]
+    },
+    {
+      "id": "q11",
+      "kind": "read",
+      "zn": "手.n",
+      "answer": "手",
+      "accept": [],
+      "hints": ["分類：身體。", "用來拿東西。"]
+    },
+    {
+      "id": "q12",
+      "kind": "read",
+      "zn": "夜.n",
+      "answer": "夜",
+      "accept": ["夜晚"],
+      "hints": ["分類：天象。", "星星出現的時候。"]
+    },
+    {
+      "id": "q13",
+      "kind": "read",
+      "zn": "光.n",
+      "answer": "光",
+      "accept": [],
+      "hints": ["分類：天象。", "日發出的東西。"]
+    },
+    {
+      "id": "q14",
+      "kind": "read",
+      "zn": "風.n",
+      "answer": "風",
+      "accept": [],
+      "hints": ["分類：天象。", "看不見但吹得到。"]
+    }
   ]
 }

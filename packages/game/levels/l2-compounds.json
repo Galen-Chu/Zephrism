@@ -5,18 +5,86 @@
   "mono": true,
   "stage": "組字＋文法",
   "pairs": [
-    { "zn": "@before 人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||", "zh": "以前我們沒有騙你。" },
-    { "zn": "人.n[subj,p1,pl] =真相.n[obj] =說.v!repeat ||", "zh": "我們總是說真話。" }
+    {
+      "zn": "@before 人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||",
+      "zh": "以前我們沒有騙你。"
+    },
+    {
+      "zn": "人.n[subj,p1,pl] =真相.n[obj] =說.v!repeat ||",
+      "zh": "我們總是說真話。"
+    }
   ],
   "questions": [
-    { "id": "q1", "kind": "read", "zn": "=騙.v", "answer": "騙", "accept": ["欺騙", "騙人"], "hints": ["這個字＝水＋口。", "話像水流走——不是「喝」！"] },
-    { "id": "q2", "kind": "read", "zn": "=同盟.n", "answer": "同盟", "accept": ["盟友"], "hints": ["兩個一樣的字根並肩。", "第一關的「人」×2。"] },
-    { "id": "q3", "kind": "read", "zn": "=敵人.n", "answer": "敵人", "accept": ["仇人"], "hints": ["火＋人。", "帶著衝突的人。"] },
-    { "id": "q4", "kind": "read", "zn": "=真相.n", "answer": "真相", "accept": ["實話"], "hints": ["眼＋日。", "在光下看見的。"] },
-    { "id": "q5", "kind": "read", "zn": "=守護.v", "answer": "守護", "accept": ["保護"], "hints": ["山＋人。", "像山一樣擋在人前。"] },
-    { "id": "q6", "kind": "read", "zn": "人.n[subj,p1]", "answer": "我", "accept": [], "hints": ["看下方記號的菱點數。", "一顆＝第一人稱。"] },
-    { "id": "q7", "kind": "read", "zn": "人.n[obj,p2,pl]", "answer": "你們", "accept": [], "hints": ["菱點兩顆＝第二人稱。", "外圈＝複數（們）。"] },
-    { "id": "q8", "kind": "read", "zn": "人.n[subj,p1,pl] =騙.v[neg]{:m}", "answer": "我們沒有騙（人）", "accept": ["我們沒騙"], "hints": ["第一格：我們。", "動詞上的方塊加斜切＝否定。"] },
-    { "id": "q9", "kind": "order", "zn": "人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||", "zh": "我們沒有騙你。", "hints": ["主格在前，受格在後，動詞收尾。"] }
+    {
+      "id": "q1",
+      "kind": "read",
+      "zn": "=騙.v",
+      "answer": "騙",
+      "accept": ["欺騙", "騙人"],
+      "hints": ["這個字＝水＋口。", "話像水流走——不是「喝」！"]
+    },
+    {
+      "id": "q2",
+      "kind": "read",
+      "zn": "=同盟.n",
+      "answer": "同盟",
+      "accept": ["盟友"],
+      "hints": ["兩個一樣的字根並肩。", "第一關的「人」×2。"]
+    },
+    {
+      "id": "q3",
+      "kind": "read",
+      "zn": "=敵人.n",
+      "answer": "敵人",
+      "accept": ["仇人"],
+      "hints": ["火＋人。", "帶著衝突的人。"]
+    },
+    {
+      "id": "q4",
+      "kind": "read",
+      "zn": "=真相.n",
+      "answer": "真相",
+      "accept": ["實話"],
+      "hints": ["眼＋日。", "在光下看見的。"]
+    },
+    {
+      "id": "q5",
+      "kind": "read",
+      "zn": "=守護.v",
+      "answer": "守護",
+      "accept": ["保護"],
+      "hints": ["山＋人。", "像山一樣擋在人前。"]
+    },
+    {
+      "id": "q6",
+      "kind": "read",
+      "zn": "人.n[subj,p1]",
+      "answer": "我",
+      "accept": [],
+      "hints": ["看下方記號的菱點數。", "一顆＝第一人稱。"]
+    },
+    {
+      "id": "q7",
+      "kind": "read",
+      "zn": "人.n[obj,p2,pl]",
+      "answer": "你們",
+      "accept": [],
+      "hints": ["菱點兩顆＝第二人稱。", "外圈＝複數（們）。"]
+    },
+    {
+      "id": "q8",
+      "kind": "read",
+      "zn": "人.n[subj,p1,pl] =騙.v[neg]{:m}",
+      "answer": "我們沒有騙（人）",
+      "accept": ["我們沒騙"],
+      "hints": ["第一格：我們。", "動詞上的方塊加斜切＝否定。"]
+    },
+    {
+      "id": "q9",
+      "kind": "order",
+      "zn": "人.n[subj,p1,pl] 人.n[obj,p2] =騙.v[neg]{:m} ||",
+      "zh": "我們沒有騙你。",
+      "hints": ["主格在前，受格在後，動詞收尾。"]
+    }
   ]
 }

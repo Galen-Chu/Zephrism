@@ -4,12 +4,12 @@
 
 ## 成品（`release/`）
 
-| 檔案 | 用途 |
-| --- | --- |
-| `Zephrism-Regular.otf` | 安裝用（CFF 外框，706 字形含 .notdef） |
-| `Zephrism-Regular.woff2` | 網頁用（91 KB） |
-| `zephrism-pua.csv` | PUA 對照表（705 列：碼位、glyph 名稱、類別、中文說明） |
-| `index.html` | 自含式測試頁（字型以 base64 內嵌，雙擊即用） |
+| 檔案                     | 用途                                                   |
+| ------------------------ | ------------------------------------------------------ |
+| `Zephrism-Regular.otf`   | 安裝用（CFF 外框，706 字形含 .notdef）                 |
+| `Zephrism-Regular.woff2` | 網頁用（91 KB）                                        |
+| `zephrism-pua.csv`       | PUA 對照表（705 列：碼位、glyph 名稱、類別、中文說明） |
+| `index.html`             | 自含式測試頁（字型以 base64 內嵌，雙擊即用）           |
 
 ## 建置
 
