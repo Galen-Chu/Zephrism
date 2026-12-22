@@ -1,0 +1,5 @@
+@long_ago #far 人.n[subj] 林.n[obj] =守護.v{:l}!repeat ||
+=敵人.n[subj,pl] 林.n[obj] 火.v{:s}<111--> ||
+人.n[subj] =傳話.v{:s}<-1---> | =同盟.n[subj,pl] 有.v{:l}!crescendo ||
+=同盟.n[subj,pl] =敵人.n[obj,pl] =勝利.v{:m}<----1> ||
+@now #here 林.n[subj] 有.v{:l}!fermata ||

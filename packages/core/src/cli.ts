@@ -5,8 +5,8 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
-import type { RenderOptions } from './types.js'
 import { glyphSVG, lineSVG, rootsSheetSVG, textSVG } from './render.js'
+import type { RenderOptions } from './types.js'
 import { parseText } from './zn.js'
 
 interface Args {
