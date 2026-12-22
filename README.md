@@ -21,6 +21,7 @@ pnpm -r run build && pnpm -r run test     # 114 個測試（幾何以參考實�
 - `docs/SPEC.md` — 完整規格（字形、記號、行文、ZN 編碼、未定事項 §13、出題原則 §14）
 - `docs/ROADMAP.md` — 四階段任務與驗收標準（全部完成）
 - `docs/DATA.md` — 資料檔欄位說明；`docs/DECISIONS.md` — 開發中的決策與待確認事項
+- `docs/ACCEPTANCE.md` — v1.0 驗收報告（對照 ROADMAP 逐項證據，截圖在 `docs/acceptance/`）
 - `data/*.json` — 唯一資料來源（180 字根、記號、48 指示類、10 複合詞、例句與故事）
 - `reference/` — 設計稿的參考實作（`geometry.mjs`/`render.mjs`）與 9 張設計稿截圖
 
