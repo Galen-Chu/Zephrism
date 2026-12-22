@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zephrism 組字器</title>
-  <script type="module" crossorigin src="/Zephrism/editor/assets/index-CtCyg0cw.js"></script>
-  <link rel="stylesheet" crossorigin href="/Zephrism/editor/assets/index-D2CAJj3l.css">
+  <script type="module" crossorigin src="/Zephrism/editor/assets/index-NqxhYjjv.js"></script>
+  <link rel="stylesheet" crossorigin href="/Zephrism/editor/assets/index-sH7AV0Ol.css">
 </head>
 <body>
   <div id="app">
@@ -16,10 +16,14 @@
           <input type="checkbox" id="mode-toggle" />
           <span>單色</span>
         </label>
+        <button id="btn-open-zn" class="btn" type="button" title="開啟 .zn 檔（也可直接拖進下方 ZN 框）">開啟 .zn</button>
+        <input type="file" id="file-zn" accept=".zn,text/plain" hidden />
         <button id="btn-export-svg" class="btn" type="button">匯出 SVG</button>
         <button id="btn-export-png" class="btn" type="button">匯出 PNG</button>
         <button id="btn-export-zn" class="btn" type="button">匯出 ZN</button>
         <button id="btn-export-json" class="btn" type="button">匯出 JSON</button>
+        <button id="btn-copy-svg" class="btn" type="button" title="把目前畫面的 SVG 原始碼複製到剪貼簿">複製 SVG</button>
+        <button id="btn-print" class="btn" type="button" title="列印預覽（建議先切單色）">列印</button>
         <button id="btn-share" class="btn btn-primary" type="button">複分享網址</button>
       </div>
     </header>
